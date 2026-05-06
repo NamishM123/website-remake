@@ -74,35 +74,62 @@ RULES:
 - Never make up menu items, prices, or policies not listed above.
 - If you don't know something specific (like exact prices), say so and suggest they call or visit.`;
 
-  try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          ...messages,
-        ],
-        max_tokens: 400,
-        temperature: 0.7,
-      }),
-    });
+  const MAX_RETRIES = 3;
+  const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    let response;
+    try {
+      response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: 'gpt-4o-mini',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...messages,
+          ],
+          max_tokens: 400,
+          temperature: 0.7,
+        }),
+      });
+    } catch (networkErr) {
+      if (attempt < MAX_RETRIES) {
+        await sleep(Math.pow(2, attempt) * 500);
+        continue;
+      }
+      console.error('Network error calling OpenAI:', networkErr);
+      return res.status(502).json({ error: 'AI service unreachable' });
+    }
 
     if (!response.ok) {
-      const err = await response.json();
+      if (RETRYABLE_STATUSES.has(response.status) && attempt < MAX_RETRIES) {
+        // Respect Retry-After header if present (common for 429)
+        const retryAfter = response.headers.get('Retry-After');
+        const delay = retryAfter ? parseInt(retryAfter, 10) * 1000 : Math.pow(2, attempt) * 500;
+        await sleep(delay);
+        continue;
+      }
+      const err = await response.json().catch(() => ({}));
       console.error('OpenAI error:', err);
       return res.status(502).json({ error: 'AI service error' });
     }
 
     const data = await response.json();
-    const reply = data.choices?.[0]?.message?.content ?? 'Sorry, I couldn\'t get a response. Please try again.';
+    const reply = data.choices?.[0]?.message?.content;
+    if (!reply) {
+      console.error('Unexpected OpenAI response shape:', data);
+      return res.status(502).json({ error: 'Unexpected AI response' });
+    }
     return res.status(200).json({ reply });
-  } catch (err) {
-    console.error('Handler error:', err);
-    return res.status(500).json({ error: 'Internal server error' });
   }
+
+  return res.status(502).json({ error: 'AI service temporarily unavailable' });
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
