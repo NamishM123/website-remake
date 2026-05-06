@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>201 Kitchen SLO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --accent: #1C5C3A;
+    --accent-light: #e6f0eb;
+    --cream: #FAF8F4;
+    --dark: #1a1a18;
+    --mid: #6b6b65;
+    --border: #e8e5de;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: #fff; color: var(--dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 68px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--dark); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta { background: var(--accent) !important; color: #fff !important; padding: 10px 22px; border-radius: 100px; }
+  .nav-cta:hover { background: #144a2e !important; transform: translateY(-1px); }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 68px); overflow: hidden; }
+  .hero-left { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; background: var(--cream); }
+  .hero-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+  .hero-title { font-family: var(--serif); font-size: clamp(52px, 5.5vw, 80px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 24px; }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 16px; color: var(--mid); max-width: 380px; margin-bottom: 44px; line-height: 1.7; font-weight: 300; }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: #fff; padding: 15px 32px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; color: var(--dark); font-size: 14px; font-weight: 500; text-decoration: none; border-bottom: 1.5px solid var(--dark); padding-bottom: 2px; transition: opacity 0.2s; }
+  .btn-secondary:hover { opacity: 0.6; }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-img-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; gap: 3px; }
+  .hero-img-cell { overflow: hidden; }
+  .hero-img-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+  .hero-img-cell:hover img { transform: scale(1.04); }
+
+  .marquee-strip { background: var(--accent); color: #fff; padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-flex; animation: marquee 22s linear infinite; }
+  .marquee-inner span { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 32px; }
+  .marquee-dot { opacity: 0.4; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  section { padding: 100px 40px; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .section-title { font-family: var(--serif); font-size: clamp(36px, 4vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; }
+
+  .menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 24px; }
+  .menu-tabs { display: flex; border-bottom: 1.5px solid var(--border); margin-bottom: 48px; }
+  .menu-tab { font-family: var(--serif); font-size: 20px; font-weight: 500; padding: 12px 28px 14px; cursor: pointer; color: var(--mid); border-bottom: 2px solid transparent; margin-bottom: -1.5px; transition: color 0.2s, border-color 0.2s; background: none; border-top: none; border-left: none; border-right: none; }
+  .menu-tab:hover { color: var(--dark); }
+  .menu-tab.active { color: var(--dark); border-bottom-color: var(--dark); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px; }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+  .menu-card { cursor: pointer; }
+  .menu-card-img { width: 100%; aspect-ratio: 1; border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: var(--cream); position: relative; }
+  .menu-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+  .menu-card:hover .menu-card-img img { transform: scale(1.05); }
+  .menu-card-badge { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--accent); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; padding: 5px 12px; border-radius: 100px; text-transform: uppercase; }
+  .menu-card-name { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+  .menu-card-desc { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+  .about-section { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 100px 80px; }
+  .about-body { font-size: 16px; color: var(--mid); line-height: 1.8; font-weight: 300; margin-bottom: 20px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .stat-block { border-top: 1px solid var(--border); padding-top: 20px; }
+  .stat-num { font-family: var(--serif); font-size: 48px; font-weight: 500; color: var(--dark); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 13px; color: var(--mid); font-weight: 300; }
+  .about-visual { position: relative; height: 600px; }
+  .about-img-main { width: 75%; height: 75%; border-radius: 20px; overflow: hidden; position: absolute; top: 0; right: 0; }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-img-accent { width: 55%; height: 55%; border-radius: 16px; overflow: hidden; position: absolute; bottom: 0; left: 0; border: 6px solid #fff; }
+  .about-img-accent img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; margin-top: 60px; }
+  .feature-item { background: #fff; padding: 48px 40px; }
+  .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  .feature-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-title { font-size: 16px; font-weight: 500; margin-bottom: 10px; }
+  .feature-desc { font-size: 14px; color: var(--mid); line-height: 1.7; font-weight: 300; }
+
+  .reserve-section { background: var(--dark); color: #fff; padding: 100px 40px; text-align: center; }
+  .reserve-section .section-label { color: rgba(255,255,255,0.4); }
+  .reserve-section .section-title { color: #fff; max-width: 600px; margin: 0 auto 16px; }
+  .reserve-sub { font-size: 16px; color: rgba(255,255,255,0.5); font-weight: 300; margin-bottom: 48px; }
+  .reserve-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--dark); padding: 16px 36px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .btn-white:hover { background: #eee; transform: translateY(-1px); }
+  .btn-outline-white { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #fff; padding: 16px 36px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); transition: border-color 0.2s, transform 0.15s; }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.7); transform: translateY(-1px); }
+
+  footer { background: var(--cream); padding: 60px 40px 40px; border-top: 1px solid var(--border); }
+  .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 60px; }
+  .footer-brand { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--dark); margin-bottom: 12px; }
+  .footer-brand span { color: var(--accent); }
+  .footer-tagline { font-size: 13px; color: var(--mid); font-weight: 300; line-height: 1.7; }
+  .footer-col-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 14px; color: var(--mid); text-decoration: none; font-weight: 300; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--dark); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 12px; color: var(--mid); font-weight: 300; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.22s; } .delay-3 { animation-delay: 0.34s; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; } .hero-right { height: 400px; }
+    .about-section { grid-template-columns: 1fr; padding: 80px 24px; } .about-visual { height: 360px; }
+    .features-grid { grid-template-columns: 1fr; } .footer-inner { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; } section { padding: 60px 24px; } .hero-left { padding: 60px 24px; }
+    .menu-tabs { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">201 <span>Kitchen</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-cta" href="#reserve">Order Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-tag fade-up">San Luis Obispo · Est. 2018</p>
+    <h1 class="hero-title fade-up delay-1">East meets<br><em>West</em> on<br>your plate.</h1>
+    <p class="hero-sub fade-up delay-2">Fresh sushi, ramen, poke bowls, and milk tea — made to order with ingredients sourced from local SLO farmers.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a class="btn-primary" href="#menu">Explore Menu →</a>
+      <a class="btn-secondary" href="#reserve">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-cell"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80" alt="Ramen"></div>
+      <div class="hero-img-cell"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Poke bowl"></div>
+      <div class="hero-img-cell"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" alt="Sushi"></div>
+      <div class="hero-img-cell"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Milk tea"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Fresh Made Daily</span><span class="marquee-dot"> · </span><span>Locally Sourced</span><span class="marquee-dot"> · </span><span>Ramen · Sushi · Poke · Milk Tea</span><span class="marquee-dot"> · </span><span>Real China &amp; Silverware</span><span class="marquee-dot"> · </span><span>Dine In or Take Out</span><span class="marquee-dot"> · </span><span>San Luis Obispo</span><span class="marquee-dot"> · </span><span>Fresh Made Daily</span><span class="marquee-dot"> · </span><span>Locally Sourced</span><span class="marquee-dot"> · </span><span>Ramen · Sushi · Poke · Milk Tea</span><span class="marquee-dot"> · </span><span>Real China &amp; Silverware</span><span class="marquee-dot"> · </span><span>Dine In or Take Out</span><span class="marquee-dot"> · </span><span>San Luis Obispo</span><span class="marquee-dot"> · </span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="menu-header">
+    <div><p class="section-label">What We Serve</p><h2 class="section-title">Our Menu</h2></div>
+    <a class="btn-secondary" href="#">View Full Menu →</a>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="switchTab(event,'poke')">Poke Bowls</button>
+    <button class="menu-tab" onclick="switchTab(event,'ramen')">Ramen</button>
+    <button class="menu-tab" onclick="switchTab(event,'sushi')">Sushi</button>
+    <button class="menu-tab" onclick="switchTab(event,'drinks')">Milk Tea</button>
+  </div>
+
+  <div id="poke" class="menu-panel active"><div class="menu-grid">
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=600&q=80" alt="Ahi Tuna"><span class="menu-card-badge">Fan Favorite</span></div><p class="menu-card-name">Classic Ahi Tuna Bowl</p><p class="menu-card-desc">Fresh ahi tuna, avocado, edamame, cucumber, sesame seeds, spicy mayo on sushi rice.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Salmon Bowl"></div><p class="menu-card-name">Salmon Avocado Bowl</p><p class="menu-card-desc">Atlantic salmon, avocado, mango, pickled onion, ponzu dressing on brown rice.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Shrimp Bowl"><span class="menu-card-badge">Spicy</span></div><p class="menu-card-name">Spicy Shrimp Bowl</p><p class="menu-card-desc">Crispy shrimp, corn, jalapeño, wonton chips, sriracha aioli on mixed greens.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1494390248081-4e521a5940db?auto=format&fit=crop&w=600&q=80" alt="Tofu Bowl"><span class="menu-card-badge">Vegan</span></div><p class="menu-card-name">Tofu Garden Bowl</p><p class="menu-card-desc">Marinated tofu, seasonal vegetables, seaweed salad, sesame ginger dressing.</p></div>
+  </div></div>
+
+  <div id="ramen" class="menu-panel"><div class="menu-grid">
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80" alt="Tonkotsu"><span class="menu-card-badge">Signature</span></div><p class="menu-card-name">Tonkotsu Ramen</p><p class="menu-card-desc">Rich pork bone broth, chashu pork belly, soft-boiled egg, bok choy, black garlic oil.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=600&q=80" alt="Miso Ramen"></div><p class="menu-card-name">Spicy Miso Ramen</p><p class="menu-card-desc">Housemade miso broth, ground pork, corn, bamboo shoots, green onion, chili oil.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80" alt="Veggie Ramen"><span class="menu-card-badge">Vegan</span></div><p class="menu-card-name">Vegetable Shoyu Ramen</p><p class="menu-card-desc">Clear soy broth, seasonal vegetables, mushrooms, tofu, nori, sesame.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1617196034874-c9b7a897b5f0?auto=format&fit=crop&w=600&q=80" alt="Seafood Ramen"></div><p class="menu-card-name">Seafood Shio Ramen</p><p class="menu-card-desc">Delicate salt-based broth, shrimp, clams, fish cake, soft egg, yuzu zest.</p></div>
+  </div></div>
+
+  <div id="sushi" class="menu-panel"><div class="menu-grid">
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1617196034738-26b38810f9e4?auto=format&fit=crop&w=600&q=80" alt="Sashimi"><span class="menu-card-badge">Chef's Pick</span></div><p class="menu-card-name">Sashimi Platter</p><p class="menu-card-desc">Chef's selection of the freshest seasonal fish, simply sliced and served.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" alt="Dragon Roll"></div><p class="menu-card-name">Dragon Roll</p><p class="menu-card-desc">Shrimp tempura, cucumber, avocado on top, eel sauce, spicy mayo.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Spicy Tuna Roll"></div><p class="menu-card-name">Spicy Tuna Roll</p><p class="menu-card-desc">Fresh ahi, spicy mayo, cucumber, sesame, scallion. Classic done right.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?auto=format&fit=crop&w=600&q=80" alt="Rainbow Roll"></div><p class="menu-card-name">Rainbow Roll</p><p class="menu-card-desc">California roll base topped with rotating seasonal fish and avocado.</p></div>
+  </div></div>
+
+  <div id="drinks" class="menu-panel"><div class="menu-grid">
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Bubble Tea"><span class="menu-card-badge">Fan Favorite</span></div><p class="menu-card-name">Classic Bubble Milk Tea</p><p class="menu-card-desc">House-brewed black tea, fresh milk, brown sugar tapioca pearls. Customizable sweetness.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Taro Tea"></div><p class="menu-card-name">Taro Milk Tea</p><p class="menu-card-desc">Creamy taro root, oat milk, honey, topped with pearl or grass jelly.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=600&q=80" alt="Matcha"></div><p class="menu-card-name">Matcha Latte</p><p class="menu-card-desc">Ceremonial grade matcha, steamed oat milk, light honey. Hot or iced.</p></div>
+    <div class="menu-card"><div class="menu-card-img"><img src="https://images.unsplash.com/photo-1568649929103-28ffbefaca1e?auto=format&fit=crop&w=600&q=80" alt="Brown Sugar Tiger"></div><p class="menu-card-name">Brown Sugar Tiger</p><p class="menu-card-desc">Striped brown sugar syrup, fresh milk, tiger boba. Instagram-worthy.</p></div>
+  </div></div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Fresh food,<br><em style="font-style:italic;">fast.</em></h2>
+    <p class="about-body">We started with a simple idea: serve food that's genuinely fresh, made to order, and served with care — on real china with real silverware. No rushing, no tipping, no clearing your own plates.</p>
+    <p class="about-body">201 Kitchen blends Japanese sushi tradition with the diversity of Southeast Asian, European, and American culinary heritage. Every dish is a meeting point.</p>
+    <div class="about-stats">
+      <div class="stat-block"><div class="stat-num">6+</div><div class="stat-label">Years serving SLO</div></div>
+      <div class="stat-block"><div class="stat-num">40+</div><div class="stat-label">Menu items crafted</div></div>
+      <div class="stat-block"><div class="stat-num">100%</div><div class="stat-label">Made to order</div></div>
+      <div class="stat-block"><div class="stat-num">Local</div><div class="stat-label">Farmers market sourced</div></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-img-main"><img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?auto=format&fit=crop&w=700&q=80" alt="Sushi bar"></div>
+    <div class="about-img-accent"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80" alt="Ramen kitchen"></div>
+  </div>
+</section>
+
+<section style="padding:80px 40px;">
+  <div style="max-width:520px;"><p class="section-label">How We Do It</p><h2 class="section-title">Dining done<br>differently.</h2></div>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <h3 class="feature-title">Real China &amp; Silverware</h3>
+      <p class="feature-desc">No plastic, no paper. You're a guest, not a drive-through customer. We set the table properly.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3 class="feature-title">No Tipping, No Clearing</h3>
+      <p class="feature-desc">Sit back and relax. We handle everything — you focus on the food and the people you're with.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3 class="feature-title">Locally Sourced</h3>
+      <p class="feature-desc">We source from SLO farmers' markets year-round. You taste the difference every single visit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reserve-section" id="reserve">
+  <p class="section-label">Come Visit</p>
+  <h2 class="section-title">Ready to eat?</h2>
+  <p class="reserve-sub">Dine in or order online — we're ready for you.</p>
+  <div class="reserve-actions">
+    <a class="btn-white" href="#">Order Online →</a>
+    <a class="btn-outline-white" href="#contact">Find Us</a>
+  </div>
+  <p style="margin-top:48px;font-size:13px;color:rgba(255,255,255,0.3);font-weight:300;">201 Santa Rosa St, San Luis Obispo, CA · Open Daily 11am – 9pm</p>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div><div class="footer-brand">201 <span>Kitchen</span> SLO</div><p class="footer-tagline">Cooking up your new cravings — fresh Japanese-fusion cuisine in the heart of San Luis Obispo.</p></div>
+    <div><p class="footer-col-title">Menu</p><ul class="footer-links"><li><a href="#">Poke Bowls</a></li><li><a href="#">Ramen</a></li><li><a href="#">Sushi</a></li><li><a href="#">Milk Tea</a></li></ul></div>
+    <div><p class="footer-col-title">Visit</p><ul class="footer-links"><li><a href="#">Directions</a></li><li><a href="#">Hours</a></li><li><a href="#">Reserve a Table</a></li><li><a href="#">Order Online</a></li></ul></div>
+    <div><p class="footer-col-title">Company</p><ul class="footer-links"><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li><li><a href="#">Instagram</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 201 Kitchen SLO. All rights reserved.</p>
+    <p class="footer-copy">Made with care in San Luis Obispo, CA</p>
+  </div>
+</footer>
+
+<script>
+function switchTab(e, id) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+const obs = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.style.opacity='1'; en.target.style.transform='translateY(0)'; }
+}), { threshold: 0.1 });
+document.querySelectorAll('.stat-block, .menu-card, .feature-item').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(20px)'; el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
